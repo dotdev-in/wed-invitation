@@ -153,7 +153,8 @@ h2.script{margin:10px 0 0;font-size:46px;line-height:1.1;color:var(--ink)}
 .close{padding-bottom:110px}
 .close .script{margin:0;font-size:40px;line-height:1.2;color:var(--ink);text-wrap:balance}
 .close .from{margin:30px 0 0;font-style:italic;font-size:17px;color:var(--mute)}
-.close .who{margin:4px 0 0;font:500 27px/1.4 'Cormorant Garamond',serif}
+.close .who{margin:4px 0 0;font:500 clamp(19px,6vw,27px)/1.4 'Cormorant Garamond',serif;white-space:nowrap}
+.close .who.sm{margin-top:12px;font-size:20px;line-height:1.45;color:var(--soft)}
 .close .role{margin:6px auto 0;max-width:300px;font-size:17px;color:var(--soft)}
 .close a{color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--line)}
 .close .bless{margin:28px 0 0;font:700 26px 'Aref Ruqaa',serif;color:var(--gold)}
@@ -271,7 +272,7 @@ h2.script{margin:10px 0 0;font-size:46px;line-height:1.1;color:var(--ink)}
       <svg class="flour rv" viewBox="0 0 120 16" aria-hidden="true"><path d="M2 8C20 2 34 14 52 8M68 8C86 2 100 14 118 8" fill="none" stroke="#B49A6E"/><path d="M60 3L65 8L60 13L55 8Z" fill="none" stroke="#B49A6E"/></svg>
       <p class="body rv">With the blessings of Allah, we joyfully invite you and your family to celebrate the wedding of our daughter</p>
       <div class="couple rv">
-        <h1>Dr. Ayisha Fathima</h1>
+        <h1>Dr. Aysha Farhana P</h1>
         <p class="rel">Daughter of P. Shamsudheen<br>Granddaughter of PK Bava</p>
         <p class="amp" aria-label="and">&amp;</p>
         <p class="g">Adv. Muhammed Yasir K</p>
@@ -338,7 +339,8 @@ h2.script{margin:10px 0 0;font-size:46px;line-height:1.1;color:var(--ink)}
   <section class="close">
     <p class="script rv">With love, we await you</p>
     <p class="from rv">Warm regards</p>
-    <p class="who rv">P. Shamsudheen<br>C. Saibunnisa<br>Faris Rahman<br>Shaza Fathima</p>
+    <p class="who rv">P. Shamsudheen &amp; C. Saibunnisa</p>
+    <p class="who sm rv">Faris Rahman<br>Sheza Fathima</p>
     <p class="role rv">Phone: <a href="tel:+919895210777">9895 210 777</a></p>
     <p class="bless rv" lang="ar">بارك الله لكما</p>
     <svg class="mono rv" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#B49A6E" stroke-width=".8"/><text x="27" y="40" text-anchor="middle" font-family="Pinyon Script" font-size="26" fill="#4F443D">A</text><text x="38" y="45" text-anchor="middle" font-family="Pinyon Script" font-size="26" fill="#A88A5A">Y</text></svg>
@@ -491,7 +493,7 @@ gal.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: tru
 
 /* ───── calendar: 17 Jan 2027, 11:00–14:30 IST ───── */
 $('#cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
-  + '&text=' + encodeURIComponent('Wedding Reception · Dr. Ayisha Fathima & Adv. Muhammed Yasir K')
+  + '&text=' + encodeURIComponent('Wedding Reception · Dr. Aysha Farhana P & Adv. Muhammed Yasir K')
   + '&dates=20270117T053000Z/20270117T090000Z'
   + '&location=' + encodeURIComponent('Keyath Garden, Mariyad, Manjeri, Malappuram, Kerala 676517');
 
