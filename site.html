@@ -162,10 +162,10 @@ h2.script{margin:10px 0 0;font-size:46px;line-height:1.1;color:var(--ink)}
 .opened 
 
 /* ───── designer credit footer ───── */
-.credit{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:#2B2420;color:rgba(250,247,242,.85);font-style:italic;font-size:15px;line-height:1.2}
+.credit{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:clamp(6px,2vw,14px);padding:14px 10px calc(14px + env(safe-area-inset-bottom));background:#2B2420;color:rgba(250,247,242,.85);font-style:italic;font-size:clamp(11px,3.5vw,15px);line-height:1.2}
 .credit span{white-space:nowrap}
-.credit .btn{margin:0;min-height:34px;padding:0 14px;gap:6px;font-size:11px;letter-spacing:.16em;color:#FAF7F2;border-color:rgba(250,247,242,.5)}
-.credit .btn svg{width:14px;height:14px}
+.credit .btn{margin:0;min-height:34px;padding:0 clamp(8px,2.6vw,14px);gap:4px;font-size:clamp(9.5px,2.8vw,11px);letter-spacing:.08em;white-space:nowrap;color:#FAF7F2;border-color:rgba(250,247,242,.5)}
+.credit .btn svg{width:12px;height:12px;flex:none}
 .credit .btn:hover{background:#FAF7F2;color:#2B2420}
 .credit .btn.wa{background:var(--gold);border-color:var(--gold);color:#2B2420}
 .credit .btn.wa:hover{background:#FAF7F2;border-color:#FAF7F2}
