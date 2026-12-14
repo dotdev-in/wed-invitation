@@ -348,7 +348,7 @@ h2.script{margin:10px 0 0;font-size:46px;line-height:1.1;color:var(--ink)}
 </main>
 
 <footer class="credit"><span>For more designs &amp; enquiries</span><a class="btn" href="tel:+918113988538"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call</a><a class="btn wa" href="https://wa.me/918113988538?text=Hi%2C%20I%20saw%20the%20Aysha%20%26%20Yasir%20invitation%20and%20would%20like%20to%20enquire%20about%20a%20design." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8L4 20z"/></svg>WhatsApp</a></footer>
-<audio id="bgm" src="assets/music.mp3" loop preload="none"></audio>
+<audio id="bgm" src="assets/music.mp3" loop preload="auto" playsinline></audio>
 <button class="music" id="musicBtn" type="button" aria-label="Play music" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="x" aria-hidden="true"></span></button>
 
 <script>
@@ -438,7 +438,23 @@ const fadeTo = (target, ms, done) => {
   clearInterval(fadeT); const start = bgm.volume, t0 = performance.now();
   fadeT = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / ms); bgm.volume = start + (target - start) * k; if (k >= 1) { clearInterval(fadeT); done && done(); } }, 40);
 };
-const playMusic = () => { wantMusic = true; bgm.volume = 0; const p = bgm.play(); if (p) p.then(() => { setBtn(true); fadeTo(.75, 2500); }).catch(() => setBtn(false)); };
+const started = () => { setBtn(true); try { bgm.volume = 0; fadeTo(.75, 2500); } catch (_) {} };
+const playMusic = () => {
+  wantMusic = true;
+  clearInterval(fadeT);
+  try { bgm.volume = 0; } catch (_) {}            // phones may ignore this; harmless
+  const p = bgm.play();
+  if (p) p.then(started).catch(() => {
+    setBtn(false);
+    // some phones refuse the first try: retry on the very next touch, and keep the button usable
+    const again = () => { if (wantMusic && bgm.paused) bgm.play().then(started).catch(() => {}); };
+    document.addEventListener('touchend', again, { once: true });
+    document.addEventListener('click', again, { once: true });
+  });
+  else started();
+};
+bgm.addEventListener('error', () => setBtn(false));
+bgm.addEventListener('playing', () => { if (wantMusic) setBtn(true); });
 const pauseMusic = () => { wantMusic = false; setBtn(false); fadeTo(0, 500, () => bgm.pause()); };
 musicBtn.addEventListener('click', () => (bgm.paused || !wantMusic) ? playMusic() : pauseMusic());
 document.addEventListener('visibilitychange', () => { if (document.hidden) bgm.pause(); else if (wantMusic) bgm.play().catch(() => {}); });
@@ -453,9 +469,6 @@ seal.addEventListener('click', () => {
   setTimeout(() => document.body.classList.add('opened'), t);
   setTimeout(() => { document.body.classList.remove('lock'); $('#lace')?.remove(); seal.remove(); $('.hint')?.remove(); }, reduce ? 50 : 2100);
 });
-
-/* warm up the music in the background once the page has settled, so the tap starts it instantly */
-addEventListener('load', () => (window.requestIdleCallback || setTimeout)(() => { bgm.preload = 'auto'; bgm.load(); }, 1500));
 
 /* ───── reveal on scroll ───── */
 const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .15 });
