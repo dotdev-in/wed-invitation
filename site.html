@@ -59,6 +59,11 @@ img{display:block;max-width:100%}
 .hint{position:absolute;z-index:6;left:max(18px,6cqw);bottom:9%;margin:0;font:italic 500 15px 'Cormorant Garamond',serif;color:#FFFFFF;text-shadow:0 1px 6px rgba(0,0,0,.5);transition:opacity .4s}
 .opening .hint{opacity:0}
 
+.ys{position:absolute;z-index:3;top:max(34px,5%);left:16px;right:16px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;color:#FFFFFF;text-shadow:0 2px 12px rgba(0,0,0,.45);pointer-events:none;opacity:0;transform:translateY(-10px);transition:opacity 1.2s .6s ease,transform 1.2s .6s ease}
+.ys .yw{margin:0;padding-left:.55em;font:500 clamp(18px,5.6cqw,22px)/1 'Cormorant Garamond',serif;letter-spacing:.55em}
+.ys i{display:block;width:44px;height:1px;background:rgba(255,255,255,.8)}
+.ys .yt{margin:0;font:400 clamp(20px,6.6cqw,25px)/1.15 'Pinyon Script',cursive;white-space:nowrap}
+.opened .ys{opacity:1;transform:none}
 .hd{position:absolute;left:16px;right:16px;bottom:max(7%,24px);z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none}
 .hd .num{display:flex;flex-direction:column;align-items:center;font:300 clamp(56px,min(21cqw,15cqh),112px)/.8 'Cormorant Garamond',serif;letter-spacing:.02em;text-shadow:0 2px 18px rgba(0,0,0,.25)}
 .hd .num span{display:block;opacity:0;transform:translateY(24px);transition:opacity 1.2s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
@@ -158,9 +163,6 @@ h2.script{margin:10px 0 0;font-size:46px;line-height:1.1;color:var(--ink)}
 .close .role{margin:6px auto 0;max-width:300px;font-size:17px;color:var(--soft)}
 .close a{color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--line)}
 .close .bless{margin:28px 0 0;font:700 26px 'Aref Ruqaa',serif;color:var(--gold)}
-.close .lock{max-width:260px;margin:26px auto 0;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:8px}
-.close .lock .yw{margin:0;padding-left:.55em;font:500 20px/1 'Cormorant Garamond',serif;letter-spacing:.55em;color:var(--gold)}
-.close .lock .yt{margin:0;font:400 clamp(21px,6.4vw,25px)/1.15 'Pinyon Script',cursive;color:var(--ink);white-space:nowrap}
 .close .mono{width:64px;height:64px;margin:26px auto 0;opacity:.8}
 .opened 
 
@@ -231,6 +233,7 @@ h2.script{margin:10px 0 0;font-size:46px;line-height:1.1;color:var(--ink)}
   <div class="stage">
   <img class="ph" src="assets/hero.jpg" alt="Aysha and Yasir among tropical leaves">
   <div class="std" aria-hidden="true"><p class="script">Save the<span>Date</span></p><p class="caps">17 · 01 · 2027</p></div>
+  <div class="ys"><p class="yw">YASHARA</p><i></i><p class="yt">A Love Written In Heaven</p></div>
   <div id="lace" aria-hidden="true"></div>
   <button id="seal" type="button" aria-label="Open the invitation">
     <svg viewBox="0 0 64 64" aria-hidden="true">
@@ -346,7 +349,6 @@ h2.script{margin:10px 0 0;font-size:46px;line-height:1.1;color:var(--ink)}
     <p class="who sm rv">Faris Rahman<br>Sheza Fathima</p>
     <p class="role rv">Phone: <a href="tel:+919895210777">9895 210 777</a></p>
     <p class="bless rv" lang="ar">بارك الله لكما</p>
-    <div class="lock rv"><p class="yw">YASHARA</p><p class="yt">A Love Written In Heaven</p></div>
   </section>
 </main>
 
